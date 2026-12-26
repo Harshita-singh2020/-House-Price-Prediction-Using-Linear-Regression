@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Prediction Using Linear Regression | Prodigy Infotech ML Internship</title>
+  <meta name="description" content="Interactive Machine Learning showcase for House Price Prediction Using Linear Regression (Prodigy Infotech Internship) with a live browser-based OLS trainer, price predictor, CSV upload, and visualizations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="House Price Prediction Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EstateML</span>
+          <span class="brand-sub">Prodigy Infotech</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#studio">Live Predictor</a></li>
+          <li><a href="#visualizations">Charts</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#tech">Tech &amp; Code</a></li>
+        </ul>
+      </nav>
+
+      <a href="#studio" class="nav-cta">
+        Predict Price
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Machine Learning Internship · Prodigy Infotech
+            </div>
+            <h1>
+              House Price Prediction <span>Using Linear Regression</span>
+            </h1>
+            <p class="hero-lead">
+              A supervised machine learning regression model that predicts residential property prices from <strong>square footage</strong>, <strong>bedrooms</strong>, and <strong>bathrooms</strong>—paired here with a live browser-side OLS training studio.
+            </p>
+            <div class="hero-actions">
+              <a href="#studio" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                Launch Price Predictor
+              </a>
+              <a href="#workflow" class="btn btn-outline">Explore 10-Step Workflow</a>
+            </div>
+            <div class="hero-pills">
+              <span class="pill pill-teal">Linear Regression</span>
+              <span class="pill pill-terra">Supervised ML</span>
+              <span class="pill">Scikit-learn</span>
+              <span class="pill">Python · Pandas · NumPy</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <img src="assets/hero-house.jpg" alt="Modern minimalist residential home at golden hour" />
+            <div class="hero-overlay-card">
+              <div>
+                <div style="font-size:0.7rem;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">Live Model Equation (Sample Data)</div>
+                <div class="hero-eq" id="heroEq">ŷ = β₀ + β₁(SqFt) + β₂(Beds) + β₃(Baths)</div>
+              </div>
+              <div class="hero-live-est">
+                <span>Default 2,000 sqft · 3bd · 2ba</span>
+                <strong id="heroEst">$—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box accent">
+            <div class="kpi-box-val" id="kpiR2">—</div>
+            <div class="kpi-box-label">Live Test R² (Sample Dataset)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-val">3 Features</div>
+            <div class="kpi-box-label">Sq Ft · Bedrooms · Bathrooms</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-val" id="kpiSplit">80 / 20</div>
+            <div class="kpi-box-label">Train / Test Split Ratio</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-val" id="kpiRows">40 Rows</div>
+            <div class="kpi-box-label">Active Dataset (CSV Supported)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Live Interactive OLS Studio & Price Predictor -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">01 · Interactive Regression Studio</div>
+          <h2 class="section-title">Live House Price Predictor &amp; OLS Trainer</h2>
+          <p class="section-desc">
+            Trained live in your browser using exact Ordinary Least Squares matrix math (<code>β = (XᵀX)⁻¹Xᵀy</code>). Test the built-in illustrative sample dataset—or upload your own internship <code>.csv</code> file to fit the model on your real data.
+          </p>
+        </div>
+
+        <div class="studio-shell reveal">
+          <div class="studio-topbar">
+            <div class="dataset-badge">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="datasetLabel">Illustrative Sample Dataset · 40 Homes (Not from your Colab run)</span>
+            </div>
+            <div class="studio-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="reshuffleBtn">Re-Shuffle Split</button>
+              <label class="upload-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload CSV
+                <input type="file" id="csvUpload" accept=".csv,text/csv" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="resetDataBtn">Reset Sample</button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <!-- Left Controls -->
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Square Footage</span>
+                  <span class="control-val" id="sqftVal">2,000 sq ft</span>
+                </div>
+                <input type="range" id="sqftInput" min="600" max="5000" step="50" value="2000" />
+              </div>
+
+              <div class="stepper-row">
+                <div class="stepper-card">
+                  <div class="stepper-title">Number of Bedrooms</div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" data-step="beds" data-delta="-1" aria-label="Decrease bedrooms">−</button>
+                    <span class="stepper-num" id="bedsVal">3</span>
+                    <button type="button" class="step-btn" data-step="beds" data-delta="1" aria-label="Increase bedrooms">+</button>
+                  </div>
+                </div>
+                <div class="stepper-card">
+                  <div class="stepper-title">Number of Bathrooms</div>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-btn" data-step="baths" data-delta="-0.5" aria-label="Decrease bathrooms">−</button>
+                    <span class="stepper-num" id="bathsVal">2</span>
+                    <button type="button" class="step-btn" data-step="baths" data-delta="0.5" aria-label="Increase bathrooms">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="split-control">
+                <div class="control-label" style="margin-bottom:4px;">
+                  <span>Train / Test Split Ratio</span>
+                  <span class="control-val" id="splitLabel">80% Train / 20% Test</span>
+                </div>
+                <input type="range" id="splitInput" min="60" max="90" step="5" value="80" />
+                <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">
+                  Changing the split immediately retrains OLS on the training slice and recomputes all evaluation metrics on unseen test rows.
+                </div>
+              </div>
+
+              <div style="font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:8px;">Quick Property Presets:</div>
+              <div class="quick-houses">
+                <button type="button" class="chip-btn" data-house="starter">Starter (1,100 · 2bd · 1ba)</button>
+                <button type="button" class="chip-btn" data-house="family">Family (2,200 · 3bd · 2.5ba)</button>
+                <button type="button" class="chip-btn" data-house="executive">Executive (3,400 · 4bd · 3.5ba)</button>
+                <button type="button" class="chip-btn" data-house="villa">Villa (4,400 · 5bd · 4ba)</button>
+              </div>
+            </div>
+
+            <!-- Right Prediction Output -->
+            <div>
+              <div class="pred-panel">
+                <div class="pred-kicker">Predicted House Price (OLS Model Output)</div>
+                <div class="pred-price" id="predPrice">$—</div>
+                <div class="pred-sub">
+                  <span id="predPerSqft">$— / sq ft</span>
+                  <span id="predRange">Test RMSE Band: —</span>
+                </div>
+                <div class="equation-box" id="equationBox"></div>
+              </div>
+
+              <div class="breakdown-card">
+                <h4>Feature Contribution Breakdown</h4>
+                <div class="bd-row">
+                  <div class="bd-head"><span>Base Intercept (β₀)</span><strong id="bdBase">$0</strong></div>
+                  <div class="bd-track"><div class="bd-fill" id="barBase" style="width:0%;background:#647177;"></div></div>
+                </div>
+                <div class="bd-row">
+                  <div class="bd-head"><span>Square Footage (β₁ × SqFt)</span><strong id="bdSqft">$0</strong></div>
+                  <div class="bd-track"><div class="bd-fill" id="barSqft" style="width:0%;background:#0f4c4c;"></div></div>
+                </div>
+                <div class="bd-row">
+                  <div class="bd-head"><span>Bedrooms (β₂ × Beds)</span><strong id="bdBeds">$0</strong></div>
+                  <div class="bd-track"><div class="bd-fill" id="barBeds" style="width:0%;background:#c25e28;"></div></div>
+                </div>
+                <div class="bd-row">
+                  <div class="bd-head"><span>Bathrooms (β₃ × Baths)</span><strong id="bdBaths">$0</strong></div>
+                  <div class="bd-track"><div class="bd-fill" id="barBaths" style="width:0%;background:#0d9488;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Evaluation Metrics Strip -->
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span>R² Score (Test)</span>
+              <strong id="mR2">—</strong>
+              <small>Variance explained (higher = better)</small>
+            </div>
+            <div class="metric-tile">
+              <span>MAE (Test)</span>
+              <strong id="mMAE">—</strong>
+              <small>Mean Absolute Error</small>
+            </div>
+            <div class="metric-tile">
+              <span>RMSE (Test)</span>
+              <strong id="mRMSE">—</strong>
+              <small>Root Mean Squared Error</small>
+            </div>
+            <div class="metric-tile">
+              <span>MSE (Test)</span>
+              <strong id="mMSE">—</strong>
+              <small>Mean Squared Error</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Visualizations & Dataset Explorer -->
+    <section class="section section-white" id="visualizations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">02 · Model Evaluation &amp; Visualization</div>
+          <h2 class="section-title">Inspect Predictions, Residuals &amp; Learned Weights</h2>
+          <p class="section-desc">
+            Hover over any data point to inspect exact property values, model predictions, and residual errors.
+          </p>
+        </div>
+
+        <div class="viz-layout reveal">
+          <div class="card">
+            <div class="viz-toolbar">
+              <div>
+                <h3 style="font-family:var(--font-display);margin:0;font-size:1.12rem;" id="vizTitle">Actual vs. Predicted House Prices</h3>
+                <span style="font-size:0.78rem;color:var(--muted);" id="vizSub">Comparing true prices against Linear Regression predictions on train &amp; test splits</span>
+              </div>
+              <div class="tab-group" role="tablist">
+                <button type="button" class="tab-btn active" data-viz="avp">Actual vs Pred</button>
+                <button type="button" class="tab-btn" data-viz="sqft">SqFt Regression</button>
+                <button type="button" class="tab-btn" data-viz="residuals">Residuals</button>
+              </div>
+            </div>
+            <div class="chart-canvas" id="mainChart"></div>
+            <div class="chart-tooltip" id="chartTooltip">Hover over a scatter point to inspect its exact features, actual price, predicted price, and residual error.</div>
+          </div>
+
+          <div class="card coef-card">
+            <div>
+              <span class="pill pill-teal">Fitted OLS Parameters</span>
+              <h3 style="font-family:var(--font-display);margin:10px 0 6px;font-size:1.18rem;">Learned Model Coefficients</h3>
+              <p style="font-size:0.86rem;color:var(--muted);margin:0;">
+                Each coefficient represents the estimated price change for a 1-unit increase in that feature while holding the other features constant.
+              </p>
+              <div class="coef-list" id="coefList"></div>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:0.8rem;color:var(--ink-secondary);">
+              <strong>Split counts:</strong> <span id="splitCounts">—</span><br/>
+              <strong>Train R²:</strong> <span id="trainR2Note">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Dataset Table + Add Custom Row -->
+        <div class="card reveal">
+          <div class="table-toolbar">
+            <div>
+              <h3 style="font-family:var(--font-display);margin:0 0 2px;font-size:1.1rem;">Dataset Explorer</h3>
+              <span style="font-size:0.8rem;color:var(--muted);">Add a custom house record below to watch the OLS model retrain instantly.</span>
+            </div>
+            <div class="tab-group" role="tablist">
+              <button type="button" class="tab-btn active" data-split-filter="all">All Rows</button>
+              <button type="button" class="tab-btn" data-split-filter="train">Train Only</button>
+              <button type="button" class="tab-btn" data-split-filter="test">Test Only</button>
+            </div>
+          </div>
+
+          <form class="add-row-form" id="addRowForm">
+            <div class="field">
+              <label for="newSqft">Square Footage</label>
+              <input type="number" id="newSqft" min="300" max="15000" value="2500" required />
+            </div>
+            <div class="field">
+              <label for="newBeds">Bedrooms</label>
+              <input type="number" id="newBeds" min="1" max="12" step="1" value="3" required />
+            </div>
+            <div class="field">
+              <label for="newBaths">Bathrooms</label>
+              <input type="number" id="newBaths" min="1" max="10" step="0.5" value="2.5" required />
+            </div>
+            <div class="field">
+              <label for="newPrice">Price ($)</label>
+              <input type="number" id="newPrice" min="50000" max="10000000" step="1000" value="445000" required />
+            </div>
+            <button type="submit" class="btn btn-terra btn-sm" style="height:38px;">+ Add &amp; Retrain</button>
+          </form>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Split</th>
+                  <th>Square Footage</th>
+                  <th>Bedrooms</th>
+                  <th>Bathrooms</th>
+                  <th>Actual Price</th>
+                  <th>Predicted Price</th>
+                  <th>Residual</th>
+                </tr>
+              </thead>
+              <tbody id="datasetBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Project Objective, Features & Algorithm -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">03 · Project Overview</div>
+          <h2 class="section-title">Objective, Features &amp; Linear Regression</h2>
+          <p class="section-desc">
+            Completed as part of the <strong>Machine Learning Internship at Prodigy Infotech</strong> to implement an end-to-end supervised regression pipeline.
+          </p>
+        </div>
+
+        <div class="overview-grid reveal">
+          <div class="card">
+            <h3 style="font-family:var(--font-display);margin:0 0 8px;">Project Objective &amp; Scope</h3>
+            <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0;">
+              The main objective is to understand and implement a supervised machine learning regression model that predicts house prices from key structural characteristics. The internship project spans eight core activities:
+            </p>
+            <ul class="scope-list">
+              <li><span class="scope-num">01</span>Loading and understanding the dataset</li>
+              <li><span class="scope-num">02</span>Data preprocessing &amp; cleaning</li>
+              <li><span class="scope-num">03</span>Selecting relevant input features</li>
+              <li><span class="scope-num">04</span>Train-test dataset splitting</li>
+              <li><span class="scope-num">05</span>Training a Linear Regression model</li>
+              <li><span class="scope-num">06</span>Predicting house prices</li>
+              <li><span class="scope-num">07</span>Evaluating model performance</li>
+              <li><span class="scope-num">08</span>Visualizing results &amp; trends</li>
+            </ul>
+          </div>
+
+          <div class="card" style="background:linear-gradient(155deg,#ffffff 0%,#f2f7f6 100%);">
+            <span class="pill pill-terra">Supervised ML Algorithm</span>
+            <h3 style="font-family:var(--font-display);margin:12px 0 10px;">How Linear Regression Works</h3>
+            <p style="font-size:0.94rem;color:var(--ink-secondary);margin:0 0 14px;">
+              Linear Regression predicts a <strong>continuous numerical target</strong> by fitting a linear relationship between one or more input features and the outcome variable. It chooses weights that minimize the sum of squared residuals between actual and predicted house prices.
+            </p>
+            <div style="background:var(--teal-deep);color:#e6fffb;border-radius:12px;padding:15px 16px;font-family:var(--font-mono);font-size:0.86rem;margin-bottom:14px;">
+              ŷ = β₀ + β₁·x₁ + β₂·x₂ + β₃·x₃ + ε
+            </div>
+            <p style="font-size:0.86rem;color:var(--muted);margin:0;">
+              Where <code>x₁</code> = Square Footage, <code>x₂</code> = Bedrooms, <code>x₃</code> = Bathrooms, <code>β₀</code> is the intercept, <code>β₁–β₃</code> are the learned slopes, and <code>ε</code> is the residual error term.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-grid reveal">
+          <div class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h4>Square Footage</h4>
+            <p>Primary continuous feature capturing total livable floor area—typically the strongest driver of home value.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg>
+            </div>
+            <h4>Number of Bedrooms</h4>
+            <p>Discrete count describing residential capacity and layout suitability for different household sizes.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" y1="5" x2="8" y2="7"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <h4>Number of Bathrooms</h4>
+            <p>Numeric amenity feature reflecting comfort, convenience, and utility across home tiers.</p>
+          </div>
+          <div class="feat-card target">
+            <div class="feat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h4>Target: House Price</h4>
+            <p>Continuous numerical output variable predicted by the fitted Multiple Linear Regression model.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 10-Step Interactive Workflow -->
+    <section class="section section-teal" id="workflow">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">04 · Project Workflow</div>
+          <h2 class="section-title">Interactive 10-Step ML Pipeline</h2>
+          <p class="section-desc">
+            Click any stage in the pipeline to inspect its exact role in the project and the matching Python / Scikit-learn snippet.
+          </p>
+        </div>
+
+        <div class="workflow-grid reveal" id="workflowGrid"></div>
+
+        <div class="wf-inspector reveal" aria-live="polite">
+          <div>
+            <span class="pill" style="background:rgba(94,234,212,0.14);color:#5eead4;border-color:rgba(94,234,212,0.3);" id="wfKicker">Step 01 of 10</span>
+            <h3 id="wfTitle">Dataset</h3>
+            <p id="wfDesc"></p>
+          </div>
+          <pre class="code-block"><code id="wfCode"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Technologies Used & Ready Python Code -->
+    <section class="section" id="tech">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">05 · Technologies &amp; Implementation</div>
+          <h2 class="section-title">Tech Stack &amp; Colab Starter Code</h2>
+          <p class="section-desc">
+            Built with the standard Python data-science stack and ready to run in Google Colab or Jupyter Notebook.
+          </p>
+        </div>
+
+        <div class="stack-grid reveal">
+          <div class="stack-item"><strong>Python</strong><span>Core Language</span></div>
+          <div class="stack-item"><strong>Google Colab</strong><span>Cloud Notebook</span></div>
+          <div class="stack-item"><strong>Pandas</strong><span>Data Handling</span></div>
+          <div class="stack-item"><strong>NumPy</strong><span>Numerical Arrays</span></div>
+          <div class="stack-item"><strong>Matplotlib</strong><span>Visualizations</span></div>
+          <div class="stack-item"><strong>Scikit-learn</strong><span>Linear Regression</span></div>
+        </div>
+
+        <div class="code-panel reveal">
+          <div class="code-panel-head">
+            <span>house_price_linear_regression.py · Reference Implementation</span>
+            <button type="button" class="copy-code-btn" id="copyFullCode">Copy Code</button>
+          </div>
+          <pre class="code-block" style="border:none;border-radius:0;padding:18px 20px;"><code id="fullPyCode">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# 1. Load dataset
+df = pd.read_csv("house_prices.csv")
+
+# 2. Preprocess (handle missing values) & select features
+features = ["sqft", "bedrooms", "bathrooms"]
+df = df[features + ["price"]].dropna()
+
+X = df[features]
+y = df["price"]
+
+# 3. Split into training & testing sets (80/20)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 4. Initialize and train Linear Regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# 5. Predict house prices & evaluate
+y_pred = model.predict(X_test)
+print("Intercept:", model.intercept_)
+print("Coefficients:", dict(zip(features, model.coef_)))
+print("MAE:", mean_absolute_error(y_test, y_pred))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred)))
+print("R² Score:", r2_score(y_test, y_pred))
+
+# 6. Visualize Actual vs. Predicted prices
+plt.figure(figsize=(7, 5))
+plt.scatter(y_test, y_pred, alpha=0.75, color="#0f4c4c")
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], "r--")
+plt.xlabel("Actual House Price")
+plt.ylabel("Predicted House Price")
+plt.title("Actual vs. Predicted House Prices (Linear Regression)")
+plt.tight_layout()
+plt.show()</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <div class="brand-mark" style="background:rgba(94,234,212,0.16);color:#5eead4;" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title" style="color:#fff;">House Price Prediction Using Linear Regression</span>
+            <span class="brand-sub" style="color:#5eead4;">Machine Learning Internship · Prodigy Infotech</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#studio">Live Predictor</a>
+          <a href="#visualizations">Charts</a>
+          <a href="#overview">Overview</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#tech">Tech &amp; Code</a>
+          <a href="#top">Back to Top ↑</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Built with HTML, CSS, JavaScript &amp; live browser-side OLS Linear Regression</span>
+        <span>Upload your own CSV in the Studio to evaluate on your exact internship dataset</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Done</div>
+  <script src="app.js"></script>
+</body>
+</html>
